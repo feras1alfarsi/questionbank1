@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0; URL='https://script.google.com/macros/s/AKfycbzpvSS_QTHqmVPfT7Qtl44g5bUG7mM4-UlYGm2hMtZs9tEciaTPzHiWwJa9hZr-f8luNg/exec'" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #5a6c7d;
+            --accent-primary: #3498db;
+            --accent-hover: #2980b9;
+            --border-color: #e1e8ed;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.15);
+            --timer-bg: #fff4e5;
+            --timer-text: #d35400;
+            --success: #27ae60;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1d23;
+            --bg-secondary: #242830;
+            --bg-card: #2d3139;
+            --text-primary: #e4e6eb;
+            --text-secondary: #b0b3b8;
+            --accent-primary: #5dade2;
+            --accent-hover: #3498db;
+            --border-color: #3a3f4b;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+            --timer-bg: #3a2d1f;
+            --timer-text: #f39c12;
+            --success: #2ecc71;
+            --gradient-start: #7f53ac;
+            --gradient-end: #647dee;
+        }
+
+        body {
+            background: var(--bg-primary);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Replace the old .theme-toggle with this */
+        .theme-toggle-inline {
+            width: 100%; /* Makes it match the width of the input boxes */
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            margin-bottom: 15px; /* Adds space before the 'Start' button */
+        }
+
+        .theme-toggle-inline:hover {
+            background: var(--bg-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+/* Also, remove the old .theme-toggle styles so they don't conflict */
+
+        .theme-icon {
+            font-size: 18px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            margin: -40px -40px 30px -40px;
+            padding: 30px 40px;
+            border-radius: 16px 16px 0 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        #timer {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        #time-clock {
+            font-size: 20px;
+        }
+
+        /* Registration Form */
+        #registration h5 {
+            color: var(--text-primary);
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        #registration button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        input[type="text"] {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--text-secondary);
+        }
+
+        button {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .button-primary:hover {
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Question Card */
+        .question-card {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .active {
+            display: block;
+        }
+
+        .question-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .question-card h5 {
+            color: var(--text-primary);
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 12px;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--accent-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .option-btn:hover {
+            background: var(--bg-primary);
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+
+        .option-btn:hover::before {
+            transform: scaleY(1);
+        }
+
+        .selected {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)) !important;
+            color: white !important;
+            border-color: transparent !important;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .selected::before {
+            display: none;
+        }
+
+        /* Navigation */
+        hr {
+            border: none;
+            height: 1px;
+            background: var(--border-color);
+            margin: 30px 0;
+        }
+
+        #prev-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        #prev-btn:hover {
+            background: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+
+        /* Results */
+        #result-area {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #final-status {
+            font-size: 32px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        #final-score {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* Progress indicator */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        
+        /* Mobile devices (portrait phones, less than 576px) */
+        @media (max-width: 575.98px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                border-radius: 12px;
+            }
+
+            .header {
+                margin: -20px -15px 20px -15px;
+                padding: 20px 15px;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            #timer {
+                padding: 8px 16px;
+                font-size: 14px;
+                width: 100%;
+                text-align: center;
+            }
+
+            #time-clock {
+                font-size: 16px;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .theme-icon {
+                font-size: 16px;
+            }
+
+            #registration h5 {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            input[type="text"] {
+                padding: 12px 16px;
+                font-size: 15px;
+            }
+
+            button {
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+
+            .question-card h5 {
+                font-size: 18px;
+            }
+
+            .option-btn {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+
+            .option-btn:hover {
+                transform: translateX(0);
+            }
+
+            #prev-btn, #next-btn, #submit-btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            #prev-btn {
+                margin-top: 10px;
+            }
+
+            hr {
+                margin: 20px 0;
+            }
+
+            #final-status {
+                font-size: 24px;
+            }
+
+            #final-score {
+                font-size: 18px;
+            }
+
+            #result-area {
+                padding: 30px 10px;
+            }
+        }
+
+        /* Mobile devices (landscape phones, 576px and up) */
+        @media (min-width: 576px) and (max-width: 767.98px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header {
+                margin: -30px -20px 25px -20px;
+                padding: 25px 20px;
+            }
+
+            .header-content {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            #timer {
+                padding: 10px 18px;
+                font-size: 15px;
+            }
+
+            .theme-toggle {
+                padding: 9px 18px;
+                font-size: 13px;
+            }
+        }
+
+        /* Tablets (768px and up) */
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            .container {
+                padding: 35px;
+                max-width: 750px;
+            }
+
+            .header {
+                margin: -35px -35px 28px -35px;
+                padding: 28px 35px;
+            }
+
+            h3 {
+                font-size: 26px;
+            }
+
+            #timer {
+                padding: 11px 22px;
+                font-size: 17px;
+            }
+
+            .question-card h5 {
+                font-size: 19px;
+            }
+        }
+
+        /* Small desktops (992px and up) */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .container {
+                max-width: 860px;
+            }
+        }
+
+        /* Large desktops (1200px and up) */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 900px;
+            }
+
+            h3 {
+                font-size: 30px;
+            }
+        }
+
+        /* Touch device optimization */
+        @media (hover: none) and (pointer: coarse) {
+            button {
+                min-height: 44px; /* Apple's recommended touch target size */
+            }
+
+            .option-btn {
+                min-height: 48px;
+                padding: 16px 20px;
+            }
+
+            input[type="text"] {
+                min-height: 44px;
+            }
+        }
+
+        /* Landscape orientation for mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            h3 {
+                font-size: 18px;
+            }
+
+            #timer {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 25px;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h3>✈️ Flight Ground School Exam</h3>
+                <div id="timer">
+                    Time Remaining: <span id="time-clock">60:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="registration">
+            <h5>Student Information</h5>
+            <input class="u-full-width" type="text" id="stu-name" placeholder="Full Name">
+            <input class="u-full-width" type="text" id="stu-id" placeholder="Student Pilot ID">
+
+            <button class="theme-toggle" onclick="toggleTheme()">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-text">Dark Mode</span>
+            </button>
+            <button class="button-primary" onclick="startExam()">Start Examination</button>
+        </div>
+
+        <div id="exam-area" style="display:none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 0%"></div>
+            </div>
+            <div id="question-container"></div>
+            <hr>
+            <button id="prev-btn" onclick="changeQuestion(-1)">Previous</button>
+            <button id="next-btn" class="button-primary" onclick="changeQuestion(1)">Next</button>
+            <button id="submit-btn" style="display:none;" class="button-primary" onclick="processResults()">Finish Exam</button>
+        </div>
+
+        <div id="result-area" style="display:none;">
+            <h2 id="final-status"></h2>
+            <p id="final-score"></p>
+            <button class="button-primary" onclick="location.reload()">Return to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            const icon = document.querySelector('.theme-icon'); // This is fine
+            const text = document.querySelector('.theme-text');
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            if (newTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light Mode';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark Mode';
+            }
+        }
+
+        // Load saved theme
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const icon = document.querySelector('.theme-icon');
+            const text = document.querySelector('.theme-text');
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            if (savedTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light Mode';
+            }
+        })();
+
+        // Original JavaScript (unchanged)
+        let questions = [];
+        let currentIdx = 0;
+        let userAnswers = {};
+        let timerInterval;
+        let timeLeft = 3600; // 60 minutes
+
+        function startExam() {
+            const name = document.getElementById('stu-name').value;
+            const id = document.getElementById('stu-id').value;
+            if (!name || !id) return alert("Please fill in details");
+
+            google.script.run.withSuccessHandler(data => {
+                questions = data;
+                document.getElementById('registration').style.display = 'none';
+                document.getElementById('exam-area').style.display = 'block';
+                renderQuestion();
+                startTimer();
+            }).getExamQuestions();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            let html = `<div class="question-card active">
+                <p><strong>Question ${currentIdx + 1} of ${questions.length}</strong></p>
+                <h5>${q.text}</h5>`;
+            
+            q.options.forEach(opt => {
+                const isSelected = userAnswers[q.id] === opt.id ? 'selected' : '';
+                html += `<button class="option-btn ${isSelected}" onclick="selectOption('${q.id}', '${opt.id}')">
+                    ${opt.id}: ${opt.text}
+                </button>`;
+            });
+            html += `</div>`;
+            document.getElementById('question-container').innerHTML = html;
+            
+            // Update progress bar
+            const progress = ((currentIdx + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            // Toggle Buttons
+            document.getElementById('prev-btn').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
+            const isLast = currentIdx === questions.length - 1;
+            document.getElementById('next-btn').style.display = isLast ? 'none' : 'inline-block';
+            document.getElementById('submit-btn').style.display = isLast ? 'inline-block' : 'none';
+        }
+
+        function selectOption(qId, optId) {
+            userAnswers[qId] = optId;
+            renderQuestion();
+        }
+
+        function changeQuestion(step) {
+            currentIdx += step;
+            renderQuestion();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('time-clock').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (timeLeft <= 0) { clearInterval(timerInterval); processResults(); }
+            }, 1000);
+        }
+
+        function processResults() {
+            clearInterval(timerInterval);
+            const submission = {
+                studentInfo: { name: document.getElementById('stu-name').value, id: document.getElementById('stu-id').value },
+                answers: Object.keys(userAnswers).map(id => ({ questionId: id, selectedOption: userAnswers[id] })),
+                timeSpent: (3600 - timeLeft) + "s"
+            };
+            
+            google.script.run.withSuccessHandler(res => {
+                document.getElementById('exam-area').style.display = 'none';
+                document.getElementById('result-area').style.display = 'block';
+                document.getElementById('final-status').innerText = res.status;
+                document.getElementById('final-score').innerText = `You scored ${res.score} / ${res.total} (${res.percentage})`;
+            }).submitExam(submission);
+        }
+    </script>
+</body>
+</html>
